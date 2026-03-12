@@ -1,0 +1,10 @@
+package com.example.webbanhang0602.repository;
+
+import com.example.webbanhang0602.models.Role;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface IRoleRepository extends JpaRepository<Role, Long> {
+    Role findRoleById(Long id);
+}
