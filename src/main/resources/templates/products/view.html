@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - Web Bán Hàng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .product-detail-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .product-image-large {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-secondary {
+            background: #666;
+            color: white;
+        }
+        .badge {
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR BANNER (FIXED) -->
+    <div class="left-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-left.png" alt="Character Left">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/57/ce/57ce7cd2a7a892afd7f0e1826f9549fd.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- RIGHT SIDEBAR BANNER (FIXED) -->
+    <div class="right-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-right.png" alt="Character Right">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/d8/ab/d8ab342d5f6f12580593ebc2adb9b663.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- TOP BANNER -->
+    <div class="top-banner">
+        <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/25/28/2528971e6119a5d6b12f5e9b03c11131.png" alt="Banner" style="width: 100%; display: block;">
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/logo-dt.png" alt="Web Bán Hàng" style="height: 40px;">
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Bạn tìm gì...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-links">
+                <a href="#" class="header-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Giỏ hàng</span>
+                </a>
+                <a href="#" class="header-link">
+                    <span>Lịch sử<br>đơn hàng</span>
+                </a>
+                <div class="admin-links">
+                    <a href="/products" class="admin-link active">
+                        <i class="fa-solid fa-box"></i> Quản lý SP
+                    </a>
+                    <a href="/categories" class="admin-link">
+                        <i class="fa-solid fa-tags"></i> Quản lý DM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li>
+                    <a href="/">
+                        <i class="fa-solid fa-home"></i> Trang chủ
+                    </a>
+                </li>
+                <li>
+                    <a href="/products" class="active">
+                        <i class="fa-solid fa-box"></i> Quản lý sản phẩm
+                    </a>
+                </li>
+                <li>
+                    <a href="/categories">
+                        <i class="fa-solid fa-tags"></i> Quản lý danh mục
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content container" style="margin-top: 20px; margin-bottom: 40px;">
+        <div class="product-detail-container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div>
+                    <img th:src="${product.imageUrl != null and !product.imageUrl.isEmpty()} ? ${product.imageUrl} : 'https://via.placeholder.com/400x400?text=No+Image'"
+                         class="product-image-large"
+                         th:alt="${product.name}">
+                </div>
+                <div>
+                    <h2 th:text="${product.name}" style="color: #333; margin-bottom: 20px;">Tên sản phẩm</h2>
+                    <hr style="margin: 20px 0;">
+
+                    <!-- Show discount badge if applicable -->
+                    <div th:if="${product.hasDiscount and product.discountPercentage > 0}" style="margin-bottom: 20px;">
+                        <span class="badge" style="background: #d70018; color: white; font-size: 16px;">
+                            🏷️ GIẢM GIÁ -<span th:text="${product.discountPercentage}">0</span>%
+                        </span>
+                    </div>
+
+                    <!-- Price display with discount -->
+                    <div style="margin-bottom: 25px;">
+                        <div th:if="${product.hasDiscount and product.discountPercentage > 0}">
+                            <div style="margin-bottom: 10px;">
+                                <small style="color: #666;">Giá gốc:</small><br>
+                                <span style="text-decoration: line-through; color: #999; font-size: 18px;"
+                                      th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'">0 ₫</span>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <strong style="color: #333;">Giá sau giảm:</strong><br>
+                                <h3 style="color: #d70018; margin: 5px 0;"
+                                    th:text="${#numbers.formatDecimal(product.discountedPrice, 0, 'COMMA', 0, 'POINT')} + ' ₫'">0 ₫</h3>
+                            </div>
+                            <div>
+                                <span style="color: #00a650; font-weight: bold; font-size: 15px;">
+                                    💰 Tiết kiệm: <span th:text="${#numbers.formatDecimal(product.savingsAmount, 0, 'COMMA', 0, 'POINT')} + ' ₫'">0 ₫</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div th:unless="${product.hasDiscount and product.discountPercentage > 0}">
+                            <h4 style="color: #d70018;" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'">0 ₫</h4>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <strong style="color: #333;">Danh mục:</strong>
+                        <span class="badge" style="background: #666; color: white;" th:if="${product.category != null}"
+                              th:text="${product.category.name}">Danh mục</span>
+                        <span class="badge" style="background: #ff9800; color: white;" th:if="${product.category == null}">Chưa có danh mục</span>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <strong style="color: #333;">Mô tả:</strong>
+                        <p style="color: #666; line-height: 1.6;" th:text="${product.description}">Mô tả sản phẩm</p>
+                    </div>
+
+                    <div style="margin-bottom: 30px;">
+                        <strong style="color: #333;">Mã sản phẩm:</strong>
+                        <span style="color: #666;" th:text="${product.id}">1</span>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-warning">
+                            <i class="fa-solid fa-edit"></i> Chỉnh sửa
+                        </a>
+                        <a th:href="@{/products/delete/{id}(id=${product.id})}"
+                           class="btn btn-danger"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">
+                            <i class="fa-solid fa-trash"></i> Xóa
+                        </a>
+                        <a href="/products" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i> Quay lại
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Quản lý hệ thống</h4>
+                    <ul>
+                        <li><a href="/products"><i class="fa-solid fa-box"></i> Quản lý sản phẩm</a></li>
+                        <li><a href="/categories"><i class="fa-solid fa-tags"></i> Quản lý danh mục</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Web Bán Hàng. Điện thoại, Laptop, Tablet chính hãng giá rẻ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+

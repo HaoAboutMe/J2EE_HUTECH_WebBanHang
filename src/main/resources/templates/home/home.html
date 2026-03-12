@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Bán Hàng - Điện thoại, Laptop, Tablet chính hãng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR BANNER (FIXED) -->
+    <div class="left-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-left.png" alt="Character Left">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/57/ce/57ce7cd2a7a892afd7f0e1826f9549fd.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- RIGHT SIDEBAR BANNER (FIXED) -->
+    <div class="right-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-right.png" alt="Character Right">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/d8/ab/d8ab342d5f6f12580593ebc2adb9b663.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- TOP BANNER -->
+    <div class="top-banner">
+        <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/25/28/2528971e6119a5d6b12f5e9b03c11131.png" alt="Banner" style="width: 100%; display: block;">
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/logo-dt.png" alt="Web Bán Hàng" style="height: 40px;">
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Bạn tìm gì...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-links">
+                <a href="#" class="header-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Giỏ hàng</span>
+                </a>
+                <a href="#" class="header-link">
+                    <span>Lịch sử<br>đơn hàng</span>
+                </a>
+                <div class="admin-links">
+                    <a href="/products" class="admin-link">
+                        <i class="fa-solid fa-box"></i> Quản lý SP
+                    </a>
+                    <a href="/categories" class="admin-link">
+                        <i class="fa-solid fa-tags"></i> Quản lý DM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li>
+                    <a href="/" th:classappend="${selectedCategoryId == null} ? 'active' : ''">
+                        <i class="fa-solid fa-home"></i> Tất cả sản phẩm
+                    </a>
+                </li>
+                <li th:each="category : ${rootCategories}" class="menu-item">
+                    <a th:href="@{/{id}(id=${category.id})}"
+                       th:classappend="${selectedCategoryId != null && selectedCategoryId == category.id} ? 'active' : ''">
+                        <!-- Show image if imageType is "image" -->
+                        <img th:if="${category.imageType == 'image' and category.imageUrl != null and !category.imageUrl.isEmpty()}"
+                             th:src="${category.imageUrl}"
+                             style="width: 20px; height: 20px; object-fit: cover; border-radius: 3px; margin-right: 5px;"
+                             th:alt="${category.name}">
+                        <!-- Show icon if imageType is "icon" or default -->
+                        <i th:if="${(category.imageType == null or category.imageType == 'icon') and category.icon != null and !category.icon.isEmpty()}"
+                           th:class="${category.icon}"></i>
+                        <!-- Default icon if neither -->
+                        <i th:if="${(category.imageType == null or category.imageType == 'icon') and (category.icon == null or category.icon.isEmpty())}"
+                           class="fa-solid fa-tag"></i>
+                        <span th:text="${category.name}">Danh mục</span>
+                        <i th:if="${category.hasChildren()}" class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 5px;"></i>
+                    </a>
+
+                    <!-- Mega Menu Dropdown (for categories with children) -->
+                    <div th:if="${category.hasChildren()}" class="mega-menu">
+                        <div class="mega-menu-content">
+                            <!-- Level 1: Parent Category Name (Header) -->
+                            <div class="mega-menu-header">
+                                <h3 th:text="${category.name}">Danh mục cha</h3>
+                            </div>
+
+                            <!-- Level 2: Display all sections HORIZONTALLY -->
+                            <div class="mega-menu-sections-grid">
+                                <!-- Each section (Level 2 category) -->
+                                <div th:each="child : ${category.children}" class="mega-section">
+                                    <!-- Section Title (Level 2) -->
+                                    <div class="section-header">
+                                        <!-- Show image if imageType is "image" -->
+                                        <img th:if="${child.imageType == 'image' and child.imageUrl != null and !child.imageUrl.isEmpty()}"
+                                             th:src="${child.imageUrl}"
+                                             style="width: 20px; height: 20px; object-fit: cover; border-radius: 3px; margin-right: 6px;"
+                                             th:alt="${child.name}">
+                                        <!-- Show icon if imageType is "icon" or default -->
+                                        <i th:if="${(child.imageType == null or child.imageType == 'icon') and child.icon != null and !child.icon.isEmpty()}"
+                                           th:class="${child.icon}"
+                                           style="margin-right: 6px; color: #333; font-size: 16px;"></i>
+                                        <!-- Default icon if neither -->
+                                        <i th:if="${(child.imageType == null or child.imageType == 'icon') and (child.icon == null or child.icon.isEmpty())}"
+                                           class="fa-solid fa-tag"
+                                           style="margin-right: 6px; color: #333; font-size: 16px;"></i>
+                                        <span th:text="${child.name}">Section</span>
+                                    </div>
+
+                                    <!-- If child has NO children: Show as simple link -->
+                                    <div th:if="${!child.hasChildren()}" class="section-items">
+                                        <a th:href="@{/{id}(id=${child.id})}" class="section-link">
+                                            Xem tất cả →
+                                        </a>
+                                    </div>
+
+                                    <!-- If child HAS children: Show grid of grandchildren (Level 3) -->
+                                    <div th:if="${child.hasChildren()}" class="section-items">
+                                        <a th:each="grandchild : ${child.children}"
+                                           th:href="@{/{id}(id=${grandchild.id})}"
+                                           class="section-item">
+                                            <!-- Image/Icon Container -->
+                                            <div class="item-icon">
+                                                <!-- Show image if imageType is "image" -->
+                                                <img th:if="${grandchild.imageType == 'image' and grandchild.imageUrl != null and !grandchild.imageUrl.isEmpty()}"
+                                                     th:src="${grandchild.imageUrl}"
+                                                     class="item-image"
+                                                     th:alt="${grandchild.name}">
+                                                <!-- Show icon if imageType is "icon" or default -->
+                                                <i th:if="${(grandchild.imageType == null or grandchild.imageType == 'icon') and grandchild.icon != null and !grandchild.icon.isEmpty()}"
+                                                   th:class="${grandchild.icon}"
+                                                   class="item-icon-fa"></i>
+                                                <!-- Default icon if neither -->
+                                                <i th:if="${(grandchild.imageType == null or grandchild.imageType == 'icon') and (grandchild.icon == null or grandchild.icon.isEmpty())}"
+                                                   class="fa-solid fa-tag item-icon-fa"></i>
+                                            </div>
+
+                                            <!-- Text below -->
+                                            <div class="item-name" th:text="${grandchild.name}">Item</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content container">
+
+        <!-- Hero Section with Static Banner -->
+        <section class="hero-section">
+            <div class="full-banner">
+                <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/f2/e7/f2e7548a58710c27a7e9e78e878a695e.jpg" alt="Banner Khuyến Mãi" style="width: 100%; border-radius: 8px; display: block;">
+            </div>
+        </section>
+
+        <!-- Product Section -->
+        <section class="product-section">
+            <!-- PROMOTIONAL PRODUCTS SECTION -->
+            <div th:if="${promotionalProducts != null and !promotionalProducts.isEmpty()}" class="mb-5">
+                <h2 class="section-title" style="color: #d70018;">
+                    <i class="fa-solid fa-fire"></i> Sản phẩm khuyến mãi - Giá cực sốc!
+                </h2>
+
+                <!-- Promotional Product Grid -->
+                <div class="product-grid">
+                    <div class="product-card" th:each="product : ${promotionalProducts}">
+                        <!-- Discount Badge -->
+                        <div class="badge-discount" style="position: absolute; top: 10px; left: 10px; background: #d70018; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold; z-index: 1;">
+                            <i class="fa-solid fa-tag"></i> -<span th:text="${product.discountPercentage}">0</span>%
+                        </div>
+                        <div class="badge-installment">Trả góp 0%</div>
+                        <div class="product-img">
+                            <a th:href="@{/products/view/{id}(id=${product.id})}">
+                                <img th:src="${product.imageUrl != null and !product.imageUrl.isEmpty()} ? ${product.imageUrl} : 'https://via.placeholder.com/200x200?text=No+Image'"
+                                     th:alt="${product.name}">
+                            </a>
+                        </div>
+                        <h3 class="product-name">
+                            <a th:href="@{/products/view/{id}(id=${product.id})}" th:text="${product.name}">Tên sản phẩm</a>
+                        </h3>
+                        <div class="product-price">
+                            <!-- Original Price (strikethrough) -->
+                            <span class="old-price" style="text-decoration: line-through; color: #999; font-size: 14px; margin-right: 10px;"
+                                  th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'">0₫</span>
+                            <!-- Discounted Price -->
+                            <span class="new-price" style="color: #d70018; font-weight: bold; font-size: 18px;"
+                                  th:text="${#numbers.formatDecimal(product.discountedPrice, 0, 'COMMA', 0, 'POINT')} + '₫'">0₫</span>
+                        </div>
+                        <!-- Savings Amount -->
+                        <div style="margin-top: 5px; color: #00a650; font-size: 13px; font-weight: 500;">
+                            <i class="fa-solid fa-piggy-bank"></i> Tiết kiệm
+                            <span th:text="${#numbers.formatDecimal(product.savingsAmount, 0, 'COMMA', 0, 'POINT')} + '₫'">0₫</span>
+                        </div>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                            <span>(0)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGULAR PRODUCTS SECTION -->
+            <div th:if="${regularProducts != null and !regularProducts.isEmpty()}" class="mb-6" style="margin-top: 50px;">
+                <h2 class="section-title">
+                    <span th:if="${selectedCategoryId == null}">
+                        <i class="fa-solid fa-box"></i> Sản phẩm không khuyến mãi
+                    </span>
+                    <span th:if="${selectedCategoryId != null}">
+                        <i class="fa-solid fa-tag"></i> <span th:text="${selectedCategoryName}">Danh mục</span> - Giá niêm yết
+                    </span>
+                </h2>
+
+                <!-- Regular Product Grid -->
+                <div class="product-grid">
+                    <div class="product-card" th:each="product : ${regularProducts}">
+                        <div class="badge-installment">Trả góp 0%</div>
+                        <div class="product-img">
+                            <a th:href="@{/products/view/{id}(id=${product.id})}">
+                                <img th:src="${product.imageUrl != null and !product.imageUrl.isEmpty()} ? ${product.imageUrl} : 'https://via.placeholder.com/200x200?text=No+Image'"
+                                     th:alt="${product.name}">
+                            </a>
+                        </div>
+                        <h3 class="product-name">
+                            <a th:href="@{/products/view/{id}(id=${product.id})}" th:text="${product.name}">Tên sản phẩm</a>
+                        </h3>
+                        <div class="product-price">
+                            <span class="new-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'">0₫</span>
+                        </div>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                            <span>(0)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" th:if="${products == null or products.isEmpty()}">
+                <i class="fa-solid fa-inbox"></i>
+                <h3>Không tìm thấy sản phẩm</h3>
+                <p th:if="${selectedCategoryId != null}">Không có sản phẩm nào trong danh mục này</p>
+                <p th:if="${selectedCategoryId == null}">Chưa có sản phẩm nào trong cửa hàng</p>
+                <a href="/" class="btn" th:if="${selectedCategoryId != null}">
+                    <i class="fa-solid fa-arrow-left"></i> Xem tất cả sản phẩm
+                </a>
+                <a href="/products/add" class="btn" th:if="${selectedCategoryId == null}">
+                    <i class="fa-solid fa-plus"></i> Thêm sản phẩm mới
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Tổng đài hỗ trợ -->
+                <div class="footer-col">
+                    <h4>Tổng đài hỗ trợ</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            Gọi mua: <a href="tel:1900232460">1900 232 460</a>
+                            <span class="time">(8:00 - 21:30)</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-exclamation-circle"></i>
+                            Khiếu nại: <a href="tel:18001062">1800.1062</a>
+                            <span class="time">(8:00 - 21:30)</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-wrench"></i>
+                            Bảo hành: <a href="tel:1900232464">1900 232 464</a>
+                            <span class="time">(8:00 - 21:00)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Về công ty -->
+                <div class="footer-col">
+                    <h4>Về công ty</h4>
+                    <ul>
+                        <li><a href="#">Giới thiệu công ty (MWG.vn)</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                        <li><a href="#">Gửi góp ý, khiếu nại</a></li>
+                        <li><a href="#">Tìm siêu thị <span class="highlight">(2.956 shop)</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Thông tin khác -->
+                <div class="footer-col">
+                    <h4>Thông tin khác</h4>
+                    <ul>
+                        <li><a href="#">Tích điểm Quà tặng VIP</a></li>
+                        <li><a href="#">Lịch sử mua hàng</a></li>
+                        <li><a href="#">Đăng ký bán hàng CTV chiết khấu cao</a></li>
+                        <li><a href="#">Tìm hiểu về mua trả chậm</a></li>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Xem thêm</a></li>
+                    </ul>
+                </div>
+
+                <!-- Admin Links -->
+                <div class="footer-col">
+                    <h4>Quản lý hệ thống</h4>
+                    <ul>
+                        <li><a href="/products"><i class="fa-solid fa-box"></i> Quản lý sản phẩm</a></li>
+                        <li><a href="/categories"><i class="fa-solid fa-tags"></i> Quản lý danh mục</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Web Bán Hàng. Điện thoại, Laptop, Tablet chính hãng giá rẻ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách danh mục - Web Bán Hàng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 2px;
+        }
+        .btn-primary {
+            background: #d70018;
+            color: white;
+        }
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR BANNER (FIXED) -->
+    <div class="left-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-left.png" alt="Character Left">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/57/ce/57ce7cd2a7a892afd7f0e1826f9549fd.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- RIGHT SIDEBAR BANNER (FIXED) -->
+    <div class="right-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-right.png" alt="Character Right">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/d8/ab/d8ab342d5f6f12580593ebc2adb9b663.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- TOP BANNER -->
+    <div class="top-banner">
+        <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/25/28/2528971e6119a5d6b12f5e9b03c11131.png" alt="Banner" style="width: 100%; display: block;">
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/logo-dt.png" alt="Web Bán Hàng" style="height: 40px;">
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Bạn tìm gì...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-links">
+                <a href="#" class="header-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Giỏ hàng</span>
+                </a>
+                <a href="#" class="header-link">
+                    <span>Lịch sử<br>đơn hàng</span>
+                </a>
+                <div class="admin-links">
+                    <a href="/products" class="admin-link">
+                        <i class="fa-solid fa-box"></i> Quản lý SP
+                    </a>
+                    <a href="/categories" class="admin-link active">
+                        <i class="fa-solid fa-tags"></i> Quản lý DM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li>
+                    <a href="/">
+                        <i class="fa-solid fa-home"></i> Trang chủ
+                    </a>
+                </li>
+                <li>
+                    <a href="/products">
+                        <i class="fa-solid fa-box"></i> Quản lý sản phẩm
+                    </a>
+                </li>
+                <li>
+                    <a href="/categories" class="active">
+                        <i class="fa-solid fa-tags"></i> Quản lý danh mục
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content container" style="margin-top: 20px; margin-bottom: 40px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="color: #d70018;"><i class="fa-solid fa-tags"></i> Danh sách danh mục</h2>
+            <a href="/categories/add" class="btn btn-primary">
+                <i class="fa-solid fa-plus-circle"></i> Thêm danh mục mới
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình ảnh/Icon</th>
+                        <th>Loại</th>
+                        <th>Tên danh mục</th>
+                        <th>Danh mục cha</th>
+                        <th>Số danh mục con</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="category : ${categories}">
+                        <td th:text="${category.id}">1</td>
+                        <td style="text-align: center;">
+                            <!-- Display Image -->
+                            <img th:if="${category.imageType == 'image' and category.imageUrl != null and !category.imageUrl.isEmpty()}"
+                                 th:src="${category.imageUrl}"
+                                 style="width: 40px; height: 40px; object-fit: cover; border-radius: 5px;"
+                                 th:alt="${category.name}">
+                            <!-- Display Icon -->
+                            <i th:if="${(category.imageType == null or category.imageType == 'icon') and category.icon != null and !category.icon.isEmpty()}"
+                               th:class="${category.icon}"
+                               style="font-size: 24px; color: #d70018;"></i>
+                            <!-- Default Icon -->
+                            <i th:if="${(category.imageType == null or category.imageType == 'icon') and (category.icon == null or category.icon.isEmpty())}"
+                               class="fa-solid fa-tag"
+                               style="font-size: 24px; color: #999;"></i>
+                        </td>
+                        <td>
+                            <span th:if="${category.imageType == 'image'}" class="badge" style="background: #17a2b8; color: white;">
+                                <i class="fa-solid fa-image"></i> Image
+                            </span>
+                            <span th:if="${category.imageType == null or category.imageType == 'icon'}" class="badge" style="background: #6c757d; color: white;">
+                                <i class="fa-solid fa-icons"></i> Icon
+                            </span>
+                        </td>
+                        <td>
+                            <span th:if="${category.parent == null}" style="font-weight: 600;">
+                                <span th:text="${category.name}">Tên danh mục</span>
+                            </span>
+                            <span th:if="${category.parent != null}" style="padding-left: 30px;">
+                                <i class="fa-solid fa-arrow-turn-up" style="transform: rotate(90deg); color: #999; font-size: 12px;"></i>
+                                <span th:text="${category.name}">Tên danh mục con</span>
+                            </span>
+                        </td>
+                        <td>
+                            <span th:if="${category.parent != null}"
+                                  class="badge" style="background: #666; color: white;"
+                                  th:text="${category.parent.name}">Danh mục cha</span>
+                            <span th:if="${category.parent == null}" style="color: #999; font-style: italic;">
+                                Danh mục gốc
+                            </span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span th:if="${category.hasChildren()}"
+                                  class="badge" style="background: #00a650; color: white;"
+                                  th:text="${category.children.size()}">0</span>
+                            <span th:unless="${category.hasChildren()}" style="color: #999;">-</span>
+                        </td>
+                        <td style="white-space: nowrap;">
+                            <a th:href="@{/categories/edit/{id}(id=${category.id})}" class="btn btn-warning">
+                                <i class="fa-solid fa-pencil"></i> Sửa
+                            </a>
+                            <a th:href="@{/categories/delete/{id}(id=${category.id})}"
+                               class="btn btn-danger"
+                               onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?')">
+                                <i class="fa-solid fa-trash"></i> Xóa
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State -->
+        <div th:if="${categories == null or categories.isEmpty()}" style="text-align: center; padding: 60px 20px; background: white; border-radius: 8px;">
+            <i class="fa-solid fa-inbox" style="font-size: 64px; color: #ccc; margin-bottom: 20px;"></i>
+            <h3 style="color: #666;">Chưa có danh mục nào</h3>
+            <a href="/categories/add" class="btn btn-primary" style="margin-top: 20px;">
+                <i class="fa-solid fa-plus"></i> Thêm danh mục đầu tiên
+            </a>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Quản lý hệ thống</h4>
+                    <ul>
+                        <li><a href="/products"><i class="fa-solid fa-box"></i> Quản lý sản phẩm</a></li>
+                        <li><a href="/categories"><i class="fa-solid fa-tags"></i> Quản lý danh mục</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Web Bán Hàng. Điện thoại, Laptop, Tablet chính hãng giá rẻ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chỉnh sửa sản phẩm - Web Bán Hàng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #d70018;
+        }
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        .btn-warning:hover {
+            background: #e68900;
+        }
+        .btn-secondary {
+            background: #666;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #555;
+        }
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .text-danger {
+            color: #d70018;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR BANNER (FIXED) -->
+    <div class="left-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-left.png" alt="Character Left">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/57/ce/57ce7cd2a7a892afd7f0e1826f9549fd.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- RIGHT SIDEBAR BANNER (FIXED) -->
+    <div class="right-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-right.png" alt="Character Right">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/d8/ab/d8ab342d5f6f12580593ebc2adb9b663.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+
+    <!-- TOP BANNER -->
+    <div class="top-banner">
+        <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/25/28/2528971e6119a5d6b12f5e9b03c11131.png" alt="Banner" style="width: 100%; display: block;">
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/logo-dt.png" alt="Web Bán Hàng" style="height: 40px;">
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Bạn tìm gì...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-links">
+                <a href="#" class="header-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Giỏ hàng</span>
+                </a>
+                <a href="#" class="header-link">
+                    <span>Lịch sử<br>đơn hàng</span>
+                </a>
+                <div class="admin-links">
+                    <a href="/products" class="admin-link active">
+                        <i class="fa-solid fa-box"></i> Quản lý SP
+                    </a>
+                    <a href="/categories" class="admin-link">
+                        <i class="fa-solid fa-tags"></i> Quản lý DM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li>
+                    <a href="/">
+                        <i class="fa-solid fa-home"></i> Trang chủ
+                    </a>
+                </li>
+                <li>
+                    <a href="/products" class="active">
+                        <i class="fa-solid fa-box"></i> Quản lý sản phẩm
+                    </a>
+                </li>
+                <li>
+                    <a href="/categories">
+                        <i class="fa-solid fa-tags"></i> Quản lý danh mục
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content container" style="margin-top: 20px; margin-bottom: 40px;">
+        <div class="form-container" style="max-width: 800px; margin: 0 auto;">
+            <h2 style="color: #ff9800; margin-bottom: 25px;">
+                <i class="fa-solid fa-edit"></i> Chỉnh sửa sản phẩm
+            </h2>
+
+            <form th:action="@{/products/edit/{id}(id=${product.id})}" th:object="${product}" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">Tên sản phẩm <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Giá (₫) <span class="text-danger">*</span></label>
+                    <input type="number" step="0.01" class="form-control" id="price" th:field="*{price}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Mô tả</label>
+                    <textarea class="form-control" id="description" rows="3" th:field="*{description}"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageFile">Hình ảnh sản phẩm</label>
+
+                    <!-- Current Image -->
+                    <div th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}"
+                         style="margin-bottom: 15px;">
+                        <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Hình ảnh hiện tại:</p>
+                        <img th:src="${product.imageUrl}" alt="Current Image"
+                             style="max-width: 300px; max-height: 300px; border-radius: 8px; border: 2px solid #ddd;">
+                    </div>
+
+                    <input type="file" class="form-control" id="imageFile" name="imageFile"
+                           accept="image/jpeg,image/png,image/jpg,image/gif,image/webp"
+                           onchange="previewImage(event)">
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        Chọn ảnh mới nếu muốn thay đổi. Chấp nhận: JPG, PNG, GIF, WEBP (Tối đa 10MB)
+                    </small>
+
+                    <!-- New Image Preview -->
+                    <div id="imagePreview" style="margin-top: 15px; display: none;">
+                        <p style="color: #d70018; font-size: 14px; margin-bottom: 10px; font-weight: 600;">Ảnh mới:</p>
+                        <img id="preview" src="" alt="Preview"
+                             style="max-width: 300px; max-height: 300px; border-radius: 8px; border: 2px solid #d70018;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Danh mục</label>
+                    <select class="form-control" id="category" th:field="*{category}">
+                        <option value="">-- Chọn danh mục --</option>
+                        <option th:each="category : ${categories}"
+                                th:value="${category.id}"
+                                th:text="${category.name}"
+                                th:selected="${product.category != null and product.category.id == category.id}">Danh mục</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="hasDiscount"
+                               th:field="*{hasDiscount}" onchange="toggleDiscountField()">
+                        <label class="form-check-label" for="hasDiscount">
+                            <strong>🏷️ Áp dụng giảm giá</strong>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="discountPercentageDiv">
+                    <label for="discountPercentage">Phần trăm giảm giá (%)</label>
+                    <input type="number" step="0.01" min="0" max="100" class="form-control"
+                           id="discountPercentage" th:field="*{discountPercentage}"
+                           placeholder="Nhập % giảm giá (0-100)">
+                    <small style="color: #666; display: block; margin-top: 5px;">Nhập giá trị từ 0 đến 100</small>
+                </div>
+
+                <div style="display: flex; gap: 15px; justify-content: flex-end; margin-top: 30px;">
+                    <a href="/products" class="btn btn-secondary">
+                        <i class="fa-solid fa-times"></i> Hủy
+                    </a>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fa-solid fa-save"></i> Cập nhật
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Quản lý hệ thống</h4>
+                    <ul>
+                        <li><a href="/products"><i class="fa-solid fa-box"></i> Quản lý sản phẩm</a></li>
+                        <li><a href="/categories"><i class="fa-solid fa-tags"></i> Quản lý danh mục</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Web Bán Hàng. Điện thoại, Laptop, Tablet chính hãng giá rẻ.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+    <script>
+        function toggleDiscountField() {
+            const hasDiscount = document.getElementById('hasDiscount').checked;
+            const discountDiv = document.getElementById('discountPercentageDiv');
+            const discountInput = document.getElementById('discountPercentage');
+
+            if (hasDiscount) {
+                discountDiv.style.display = 'block';
+                discountInput.required = true;
+            } else {
+                discountDiv.style.display = 'none';
+                discountInput.required = false;
+                discountInput.value = '0';
+            }
+        }
+
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            toggleDiscountField();
+        };
+    </script>
+</body>
+</html>
+
