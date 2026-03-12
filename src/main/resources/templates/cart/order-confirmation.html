@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xác nhận đơn hàng - Web Bán Hàng</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <style>
+    .confirmation-container {
+      background: white;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin: 40px auto;
+      max-width: 500px;
+      text-align: center;
+    }
+    .confirmation-title {
+      color: #00a650;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .confirmation-message {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 24px;
+    }
+    .confirmation-icon {
+      font-size: 48px;
+      color: #00a650;
+      margin-bottom: 18px;
+    }
+    .confirmation-btn {
+      background: linear-gradient(90deg,#ff9800,#d70018);
+      color: white;
+      border-radius: 20px;
+      font-weight: 600;
+      padding: 10px 32px;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(215,0,24,0.08);
+      transition: background 0.3s;
+      display: block;
+      margin: 0 auto;
+    }
+    .confirmation-btn:hover {
+      background: linear-gradient(90deg,#d70018,#ff9800);
+    }
+  </style>
+</head>
+<body>
+  <div class="confirmation-container">
+    <div class="confirmation-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div class="confirmation-title">Đặt hàng thành công!</div>
+    <div class="confirmation-message" th:text="${message}"></div>
+    <a href="/" class="confirmation-btn">
+      <i class="fa-solid fa-home"></i> Về trang chủ
+    </a>
+  </div>
+</body>
+</html>

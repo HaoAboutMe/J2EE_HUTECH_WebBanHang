@@ -1,6 +1,7 @@
 package com.example.webbanhang0602.controller;
 
 import com.example.webbanhang0602.models.Product;
+import com.example.webbanhang0602.service.CartService;
 import com.example.webbanhang0602.service.CategoryService;
 import com.example.webbanhang0602.service.ProductService;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ public class HomeController {
 
     private final ProductService productService;
     private final CategoryService categoryService;
+    private final CartService cartService;
 
     @GetMapping("/")
     public String home(@RequestParam(required = false) Long categoryId, Model model) {
@@ -48,6 +50,11 @@ public class HomeController {
         model.addAttribute("regularProducts", regularProducts);
         model.addAttribute("rootCategories", categoryService.getRootCategories()); // Use root categories for menu
         model.addAttribute("selectedCategoryId", categoryId);
+        // Thêm cartItems và cartCount cho badge
+        var cartItems = cartService.getCartItems();
+        model.addAttribute("cartItems", cartItems);
+        int cartCount = cartItems.stream().mapToInt(item -> item.getQuantity()).sum();
+        model.addAttribute("cartCount", cartCount);
         return "home/home";
     }
 

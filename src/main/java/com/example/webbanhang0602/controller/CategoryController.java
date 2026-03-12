@@ -3,6 +3,7 @@ package com.example.webbanhang0602.controller;
 import com.example.webbanhang0602.models.Category;
 import com.example.webbanhang0602.service.CategoryService;
 import com.example.webbanhang0602.service.FileStorageService;
+import com.example.webbanhang0602.service.CartService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,11 +17,16 @@ public class CategoryController {
 
     private final CategoryService categoryService;
     private final FileStorageService fileStorageService;
+    private final CartService cartService;
 
     // Hiển thị danh sách danh mục
     @GetMapping
     public String listCategories(Model model) {
         model.addAttribute("categories", categoryService.getAllCategories());
+        // Thêm cartCount cho badge
+        var cartItems = cartService.getCartItems();
+        int cartCount = cartItems.stream().mapToInt(item -> item.getQuantity()).sum();
+        model.addAttribute("cartCount", cartCount);
         return "categories/list";
     }
 
@@ -111,4 +117,3 @@ public class CategoryController {
         return "redirect:/categories";
     }
 }
-

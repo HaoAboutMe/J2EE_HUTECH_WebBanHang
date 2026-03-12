@@ -4,6 +4,7 @@ import com.example.webbanhang0602.models.Product;
 import com.example.webbanhang0602.service.CategoryService;
 import com.example.webbanhang0602.service.FileStorageService;
 import com.example.webbanhang0602.service.ProductService;
+import com.example.webbanhang0602.service.CartService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,6 +19,7 @@ public class ProductController {
     private final ProductService productService;
     private final CategoryService categoryService;
     private final FileStorageService fileStorageService;
+    private final CartService cartService;
 
     // Hiển thị danh sách sản phẩm
     @GetMapping
@@ -33,6 +35,10 @@ public class ProductController {
         model.addAttribute("promotionalProducts", promotionalProducts);
         model.addAttribute("regularProducts", regularProducts);
         model.addAttribute("products", allProducts);
+        // Thêm cartCount cho badge
+        var cartItems = cartService.getCartItems();
+        int cartCount = cartItems.stream().mapToInt(item -> item.getQuantity()).sum();
+        model.addAttribute("cartCount", cartCount);
         return "products/list";
     }
 
