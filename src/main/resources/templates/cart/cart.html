@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Web Bán Hàng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .cart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin: 30px 0;
+        }
+        .cart-title {
+            color: #d70018;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .cart-table th, .cart-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        .cart-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        .cart-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+        .cart-btn {
+            background: linear-gradient(90deg,#ff9800,#d70018);
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+            padding: 6px 18px;
+            box-shadow: 0 2px 6px rgba(215,0,24,0.08);
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .cart-btn:hover {
+            background: linear-gradient(90deg,#d70018,#ff9800);
+        }
+        .cart-summary {
+            margin-top: 30px;
+            text-align: right;
+            font-size: 18px;
+            font-weight: 600;
+            color: #d70018;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+        }
+        .empty-cart i {
+            font-size: 64px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        .empty-cart h3 {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- LEFT SIDEBAR BANNER (FIXED) -->
+    <div class="left-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-left.png" alt="Character Left">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/57/ce/57ce7cd2a7a892afd7f0e1826f9549fd.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+    <!-- RIGHT SIDEBAR BANNER (FIXED) -->
+    <div class="right-sidebar-banner">
+        <div class="sidebar-character">
+            <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/label-right.png" alt="Character Right">
+        </div>
+        <a href="#" target="_blank">
+            <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/d8/ab/d8ab342d5f6f12580593ebc2adb9b663.png" alt="Sidebar Banner" class="sidebar-banner-img">
+        </a>
+    </div>
+    <!-- TOP BANNER -->
+    <div class="top-banner">
+        <img src="https://cdnv2.tgdd.vn/mwg-static/tgdd/Banner/25/28/2528971e6119a5d6b12f5e9b03c11131.png" alt="Banner" style="width: 100%; display: block;">
+    </div>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="/" class="logo">
+                <img src="https://cdnv2.tgdd.vn/webmwg/2024/ContentMwg/images/lunar_new_year/2026/TGDD/logo-dt.png" alt="Web Bán Hàng" style="height: 40px;">
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Bạn tìm gì...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="header-links">
+                <a href="/cart" class="header-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Giỏ hàng</span>
+                </a>
+                <a href="#" class="header-link">
+                    <span>Lịch sử<br>đơn hàng</span>
+                </a>
+                <div class="admin-links">
+                    <a href="/products" class="admin-link">
+                        <i class="fa-solid fa-box"></i> Quản lý SP
+                    </a>
+                    <a href="/categories" class="admin-link">
+                        <i class="fa-solid fa-tags"></i> Quản lý DM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li>
+                    <a href="/" th:classappend="${selectedCategoryId == null} ? 'active' : ''">
+                        <i class="fa-solid fa-home"></i> Tất cả sản phẩm
+                    </a>
+                </li>
+                <li th:each="category : ${rootCategories}" class="menu-item">
+                    <a th:href="@{/{id}(id=${category.id})}"
+                       th:classappend="${selectedCategoryId != null && selectedCategoryId == category.id} ? 'active' : ''">
+                        <img th:if="${category.imageType == 'image' and category.imageUrl != null and !category.imageUrl.isEmpty()}"
+                             th:src="${category.imageUrl}"
+                             style="width: 20px; height: 20px; object-fit: cover; border-radius: 3px; margin-right: 5px;"
+                             th:alt="${category.name}">
+                        <i th:if="${(category.imageType == null or category.imageType == 'icon') and category.icon != null and !category.icon.isEmpty()}"
+                           th:class="${category.icon}"></i>
+                        <i th:if="${(category.imageType == null or category.imageType == 'icon') and (category.icon == null or category.icon.isEmpty())}"
+                           class="fa-solid fa-tag"></i>
+                        <span th:text="${category.name}">Danh mục</span>
+                        <i th:if="${category.hasChildren()}" class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 5px;"></i>
+                    </a>
+                    <div th:if="${category.hasChildren()}" class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="mega-menu-header">
+                                <h3 th:text="${category.name}">Danh mục cha</h3>
+                            </div>
+                            <div class="mega-menu-sections-grid">
+                                <div th:each="child : ${category.children}" class="mega-section">
+                                    <div class="section-header">
+                                        <img th:if="${child.imageType == 'image' and child.imageUrl != null and !child.imageUrl.isEmpty()}"
+                                             th:src="${child.imageUrl}"
+                                             style="width: 20px; height: 20px; object-fit: cover; border-radius: 3px; margin-right: 6px;"
+                                             th:alt="${child.name}">
+                                        <i th:if="${(child.imageType == null or child.imageType == 'icon') and child.icon != null and !child.icon.isEmpty()}"
+                                           th:class="${child.icon}"
+                                           style="margin-right: 6px; color: #333; font-size: 16px;"></i>
+                                        <i th:if="${(child.imageType == null or child.imageType == 'icon') and (child.icon == null or child.icon.isEmpty())}"
+                                           class="fa-solid fa-tag"
+                                           style="margin-right: 6px; color: #333; font-size: 16px;"></i>
+                                        <span th:text="${child.name}">Section</span>
+                                    </div>
+                                    <div th:if="${!child.hasChildren()}" class="section-items">
+                                        <a th:href="@{/{id}(id=${child.id})}" class="section-link">
+                                            Xem tất cả →
+                                        </a>
+                                    </div>
+                                    <div th:if="${child.hasChildren()}" class="section-items">
+                                        <a th:each="grandchild : ${child.children}"
+                                           th:href="@{/{id}(id=${grandchild.id})}"
+                                           class="section-item">
+                                            <div class="item-icon">
+                                                <img th:if="${grandchild.imageType == 'image' and grandchild.imageUrl != null and !grandchild.imageUrl.isEmpty()}"
+                                                     th:src="${grandchild.imageUrl}"
+                                                     class="item-image"
+                                                     th:alt="${grandchild.name}">
+                                                <i th:if="${(grandchild.imageType == null or grandchild.imageType == 'icon') and grandchild.icon != null and !grandchild.icon.isEmpty()}"
+                                                   th:class="${grandchild.icon}"
+                                                   class="item-icon-fa"></i>
+                                                <i th:if="${(grandchild.imageType == null or grandchild.imageType == 'icon') and (grandchild.icon == null or grandchild.icon.isEmpty())}"
+                                                   class="fa-solid fa-tag item-icon-fa"></i>
+                                            </div>
+                                            <div class="item-name" th:text="${grandchild.name}">Item</div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <main class="main-content container">
+        <div class="cart-container">
+            <div class="cart-title">
+                <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng của bạn
+            </div>
+            <table class="cart-table" th:if="${cartItems != null and !cartItems.isEmpty()}">
+                <thead>
+                    <tr>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Tổng</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${cartItems}">
+                        <td>
+                            <img th:src="${item.product.imageUrl != null and !item.product.imageUrl.isEmpty()} ? ${item.product.imageUrl} : 'https://via.placeholder.com/60'" class="cart-img" th:alt="${item.product.name}">
+                        </td>
+                        <td th:text="${item.product.name}"></td>
+                        <td th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')} + '₫'"></td>
+                        <td>
+                            <div style="display: flex; align-items: center;">
+                                <form th:action="@{/cart/update}" method="post" style="display: flex; align-items: center;">
+                                    <button type="button" class="cart-btn cart-minus" style="padding: 6px 12px; min-width: 32px;">-</button>
+                                    <input type="number" name="quantity" min="1" th:value="${item.quantity}" style="width: 60px; border-radius: 4px; border: 1px solid #ddd; margin: 0 5px; padding: 4px 8px; text-align: center;" readonly>
+                                    <button type="button" class="cart-btn cart-plus" style="padding: 6px 12px; min-width: 32px;">+</button>
+                                    <input type="hidden" th:value="${item.product.id}" name="productId" />
+                                </form>
+                            </div>
+                        </td>
+                        <td th:text="${#numbers.formatDecimal(item.product.price * item.quantity, 0, 'COMMA', 0, 'POINT')} + '₫'"></td>
+                        <td>
+                            <a th:href="@{/cart/remove/{id}(id=${item.product.id})}" class="cart-btn" style="padding: 6px 12px;">
+                                <i class="fa-solid fa-trash"></i> Xóa
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="empty-cart" th:if="${cartItems == null or cartItems.isEmpty()}">
+                <i class="fa-solid fa-inbox"></i>
+                <h3>Giỏ hàng trống</h3>
+                <a href="/" class="cart-btn" style="margin-top: 20px; display: inline-flex; align-items: center; gap: 8px;">
+                    Tiếp tục mua sắm
+                </a>
+            </div>
+            <div class="cart-summary" th:if="${cartItems != null and !cartItems.isEmpty()}">
+                Tổng tiền:
+                <span th:text="${#numbers.formatDecimal(cartTotal, 0, 'COMMA', 0, 'POINT')} + '₫'"></span>
+                <a th:href="@{/cart/clear}" class="cart-btn" style="margin-left: 20px;">
+                    <i class="fa-solid fa-trash"></i> Xóa tất cả
+                </a>
+                <a th:href="@{/order/checkout}" class="cart-btn" style="margin-left: 20px; background: linear-gradient(90deg,#00a650,#d70018);">
+                    <i class="fa-solid fa-credit-card"></i> Đặt hàng / Checkout
+                </a>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER (reuse from home.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Tổng đài hỗ trợ</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            Gọi mua: <a href="tel:1900232460">1900 232 460</a>
+                            <span class="time">(8:00 - 21:30)</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-exclamation-circle"></i>
+                            Khiếu nại: <a href="tel:18001062">1800.1062</a>
+                            <span class="time">(8:00 - 21:30)</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-wrench"></i>
+                            Bảo hành: <a href="tel:1900232464">1900 232 464</a>
+                            <span class="time">(8:00 - 21:00)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Về công ty</h4>
+                    <ul>
+                        <li><a href="#">Giới thiệu công ty (MWG.vn)</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                        <li><a href="#">Gửi góp ý, khiếu nại</a></li>
+                        <li><a href="#">Tìm siêu thị <span class="highlight">(2.956 shop)</span></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Thông tin khác</h4>
+                    <ul>
+                        <li><a href="#">Tích điểm Quà tặng VIP</a></li>
+                        <li><a href="#">Lịch sử mua hàng</a></li>
+                        <li><a href="#">Đăng ký bán hàng CTV chiết khấu cao</a></li>
+                        <li><a href="#">Tìm hiểu về mua trả chậm</a></li>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Xem thêm</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quản lý hệ thống</h4>
+                    <ul>
+                        <li><a href="/products"><i class="fa-solid fa-box"></i> Quản lý sản phẩm</a></li>
+                        <li><a href="/categories"><i class="fa-solid fa-tags"></i> Quản lý danh mục</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Web Bán Hàng. Điện thoại, Laptop, Tablet chính hãng giá rẻ.</p>
+            </div>
+        </div>
+    </footer>
+    <script th:src="@{/js/script.js}"></script>
+    <script>
+function formatCurrency(number) {
+    return number.toLocaleString('vi-VN') + '₫';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const cartRows = document.querySelectorAll('.cart-table tbody tr');
+    const cartTotalSpan = document.querySelector('.cart-summary span');
+    function updateTotals() {
+        let cartTotal = 0;
+        cartRows.forEach(row => {
+            const priceCell = row.querySelector('td:nth-child(3)');
+            const qtyInput = row.querySelector('input[name="quantity"]');
+            const totalCell = row.querySelector('td:nth-child(5)');
+            if (priceCell && qtyInput && totalCell) {
+                const price = parseInt(priceCell.textContent.replace(/[^0-9]/g, ''));
+                const qty = parseInt(qtyInput.value);
+                const lineTotal = price * qty;
+                totalCell.textContent = formatCurrency(lineTotal);
+                cartTotal += lineTotal;
+            }
+        });
+        if (cartTotalSpan) {
+            cartTotalSpan.textContent = formatCurrency(cartTotal);
+        }
+    }
+    cartRows.forEach(row => {
+        const qtyInput = row.querySelector('input[name="quantity"]');
+        const minusBtn = row.querySelector('.cart-minus');
+        const plusBtn = row.querySelector('.cart-plus');
+        const form = row.querySelector('form');
+        if (qtyInput && minusBtn && plusBtn && form) {
+            minusBtn.addEventListener('click', function() {
+                let qty = parseInt(qtyInput.value);
+                if (qty > 1) {
+                    qtyInput.value = qty - 1;
+                    updateTotals();
+                    // Submit form để cập nhật server
+                    form.querySelector('input[name="quantity"]').value = qty - 1;
+                    form.submit();
+                }
+            });
+            plusBtn.addEventListener('click', function() {
+                let qty = parseInt(qtyInput.value);
+                qtyInput.value = qty + 1;
+                updateTotals();
+                // Submit form để cập nhật server
+                form.querySelector('input[name="quantity"]').value = qty + 1;
+                form.submit();
+            });
+        }
+    });
+    updateTotals();
+});
+</script>
+</body>
+</html>

@@ -47,9 +47,12 @@
             </div>
 
             <div class="header-links">
-                <a href="#" class="header-link">
+                <a href="/cart" class="header-link" style="position: relative;">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span>Giỏ hàng</span>
+                    <span th:if="${cartCount > 0}" class="cart-badge" style="position: absolute; top: -8px; right: -8px; background: #d70018; color: white; border-radius: 50%; font-size: 13px; font-weight: bold; padding: 2px 7px; min-width: 24px; text-align: center;">
+                        <span th:text="${cartCount}"></span>
+                    </span>
                 </a>
                 <a href="#" class="header-link">
                     <span>Lịch sử<br>đơn hàng</span>
@@ -220,6 +223,12 @@
                             <i class="fa-solid fa-star-half-stroke"></i>
                             <span>(0)</span>
                         </div>
+                        <form th:action="@{/cart/add}" method="post" style="margin-top: 10px;" th:onsubmit="window.location.href='/cart';">
+                            <input type="hidden" th:value="${product.id}" name="productId"/>
+                            <button type="submit" class="btn btn-warning btn-sm" style="background: linear-gradient(90deg,#ff9800,#d70018); color: white; border-radius: 20px; font-weight: 600; padding: 6px 18px; box-shadow: 0 2px 6px rgba(215,0,24,0.08); transition: background 0.3s;">
+                                <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -259,6 +268,12 @@
                             <i class="fa-solid fa-star-half-stroke"></i>
                             <span>(0)</span>
                         </div>
+                        <form th:action="@{/cart/add}" method="post" style="margin-top: 10px;">
+                            <input type="hidden" th:value="${product.id}" name="productId"/>
+                            <button type="submit" class="btn btn-warning btn-sm" style="background: linear-gradient(90deg,#ff9800,#d70018); color: white; border-radius: 20px; font-weight: 600; padding: 6px 18px; box-shadow: 0 2px 6px rgba(215,0,24,0.08); transition: background 0.3s;">
+                                <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -349,4 +364,3 @@
     <script th:src="@{/js/script.js}"></script>
 </body>
 </html>
-
